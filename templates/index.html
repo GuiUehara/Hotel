@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="text-center mt-10">
+    <h1 class="text-4xl font-bold text-gray-800 mb-4">Bem-vindo ao Hotel Estada Feliz</h1>
+    <p class="text-gray-600 mb-8">Gestão eficiente e conforto para seus hóspedes.</p>
+
+    {% if session.get('user_id') %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            
+            <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition">
+                <h3 class="text-xl font-bold mb-2">Meu Perfil</h3>
+                <p class="text-gray-500 mb-4">Veja seus dados cadastrais.</p>
+                <a href="#" class="text-blue-600 font-semibold">Acessar &rarr;</a>
+            </div>
+
+            {% if session.get('perfil') == 'Camareira' %}
+            <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition border-l-4 border-yellow-400">
+                <h3 class="text-xl font-bold mb-2">Limpeza de Quartos</h3>
+                <p class="text-gray-500 mb-4">Gerencie o status dos quartos.</p>
+                <a href="{{ url_for('listar_quartos') }}" class="text-yellow-600 font-semibold">Ver Lista &rarr;</a>
+            </div>
+            {% endif %}
+
+            {% if session.get('perfil') == 'Administrador' %}
+            <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition border-l-4 border-red-500">
+                <h3 class="text-xl font-bold mb-2">Painel Admin</h3>
+                <p class="text-gray-500 mb-4">Gerencie usuários e faturamento.</p>
+                <a href="#" class="text-red-600 font-semibold">Gerenciar &rarr;</a>
+            </div>
+            {% endif %}
+
+        </div>
+    {% else %}
+        <div class="bg-blue-50 p-6 rounded-lg inline-block">
+            <p class="text-blue-800">Por favor, faça login para acessar as funcionalidades do sistema.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
