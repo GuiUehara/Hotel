@@ -25,7 +25,7 @@ class TipoQuarto(db.Model):
     id_tipo = db.Column(db.Integer, primary_key=True)
     nome_tipo = db.Column(db.String(50), unique=True, nullable=False)
     capacidade_maxima = db.Column(db.Integer, nullable=False)
-    preco_diaria_base = db.Column(db.Float, nullable=False) # Usando Float para SQLite
+    preco_diaria_base = db.Column(db.Float, nullable=False) 
     descricao = db.Column(db.Text)
 
     quartos = db.relationship('Quarto', backref='tipo', lazy=True)

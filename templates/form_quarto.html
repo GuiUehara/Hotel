@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-lg mx-auto bg-white p-8 rounded shadow mt-6">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">
+        {% if quarto %} Editar Quarto {{ quarto.numero_quarto }} {% else %} Novo Quarto {% endif %}
+    </h2>
+
+    <form method="POST">
+        {% if not quarto %}
+            <div class="mb-4">
+                <label class="block text-gray-700 font-bold mb-2">Número do Quarto</label>
+                <input type="text" name="numero" class="w-full border p-2 rounded" required>
+            </div>
+        {% else %}
+            <div class="mb-4">
+                <label class="block text-gray-700 font-bold mb-2">Número do Quarto</label>
+                <input type="text" value="{{ quarto.numero_quarto }}" class="w-full border p-2 rounded bg-gray-100 text-gray-500 cursor-not-allowed" disabled>
+            </div>
+        {% endif %}
+
+        {% if session.get('perfil') in ['Administrador', 'Recepcionista'] or not quarto %}
+        <div class="mb-4">
+            <label class="block text-gray-700 font-bold mb-2">Tipo de Quarto</label>
+            <select name="id_tipo" class="w-full border p-2 rounded bg-white">
+                {% for tipo in tipos %}
+                    <option value="{{ tipo.id_tipo }}" 
+                        {% if quarto and quarto.id_tipo == tipo.id_tipo %}selected{% endif %}>
+                        {{ tipo.nome_tipo }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        {% endif %}
+
+        {% if quarto %}
+        <div class="mb-6">
+            <label class="block text-gray-700 font-bold mb-2">Status de Limpeza</label>
+            <select name="status" class="w-full border p-2 rounded bg-white">
+                <option value="Sujo" {% if quarto.status_limpeza == 'Sujo' %}selected{% endif %}>Sujo</option>
+                <option value="Limpando" {% if quarto.status_limpeza == 'Limpando' %}selected{% endif %}>Limpando</option>
+                <option value="Limpo" {% if quarto.status_limpeza == 'Limpo' %}selected{% endif %}>Limpo</option>
+            </select>
+        </div>
+        {% endif %}
+
+        <div class="flex justify-end gap-3">
+            <a href="{{ url_for('listar_quartos') }}" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">Cancelar</a>
+            <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded font-bold hover:bg-blue-700">Salvar</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
